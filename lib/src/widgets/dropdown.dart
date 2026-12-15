@@ -15,12 +15,12 @@ class _Dropdown<T> extends StatelessWidget {
     required this.items,
     required this.onItemTap,
     // this.searchFocusNode,
-    Key? key,
+    super.key,
     this.onSearchChange,
     this.itemBuilder,
     this.itemSeparator,
     this.singleSelect = false,
-  }) : super(key: key);
+  });
 
   /// The decoration of the dropdown.
   final DropdownDecoration decoration;
@@ -166,7 +166,7 @@ class _Dropdown<T> extends StatelessWidget {
     return Ink(
       child: ListTile(
         contentPadding: dropdownItemDecoration.contentPadding ??
-            EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+           const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         title: Text(option.label),
         trailing: trailing,
         dense: true,

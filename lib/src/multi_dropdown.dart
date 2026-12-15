@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:io' if (dart.library.io) 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'controllers/future_controller.dart';
 part 'controllers/multiselect_controller.dart';
@@ -91,13 +91,12 @@ class MultiDropdown<T extends Object> extends StatefulWidget {
   ///
   const MultiDropdown({
     required this.items,
-    this.fieldDecoration = const FieldDecoration(),
+    required this.baseStyle, this.fieldDecoration = const FieldDecoration(),
     this.dropdownDecoration = const DropdownDecoration(),
     this.searchDecoration = const SearchFieldDecoration(),
     this.dropdownItemDecoration = const DropdownItemDecoration(),
     this.autovalidateMode = AutovalidateMode.disabled,
     this.singleSelect = false,
-    required this.baseStyle,
     this.itemSeparator,
     this.controller,
     this.validator,
@@ -113,9 +112,8 @@ class MultiDropdown<T extends Object> extends StatefulWidget {
     this.onSelectionChange,
     this.onSearchChange,
     this.closeOnBackButton = false,
-    Key? key,
-  })  : future = null,
-        super(key: key);
+    super.key,
+  })  : future = null;
 
   /// Creates a multiselect dropdown widget with future request.
   ///
@@ -142,13 +140,12 @@ class MultiDropdown<T extends Object> extends StatefulWidget {
   /// ```
   const MultiDropdown.future({
     required this.future,
-    this.fieldDecoration = const FieldDecoration(),
+    required this.baseStyle, this.fieldDecoration = const FieldDecoration(),
     this.dropdownDecoration = const DropdownDecoration(),
     this.searchDecoration = const SearchFieldDecoration(),
     this.dropdownItemDecoration = const DropdownItemDecoration(),
     this.autovalidateMode = AutovalidateMode.disabled,
     this.singleSelect = false,
-    required this.baseStyle,
     this.itemSeparator,
     this.controller,
     this.validator,
@@ -164,9 +161,8 @@ class MultiDropdown<T extends Object> extends StatefulWidget {
     this.onSelectionChange,
     this.onSearchChange,
     this.closeOnBackButton = false,
-    Key? key,
-  })  : items = const [],
-        super(key: key);
+    super.key,
+  })  : items = const [];
 
   /// The list of dropdown items.
   final List<DropdownItem<T>> items;
@@ -215,7 +211,7 @@ class MultiDropdown<T extends Object> extends StatefulWidget {
 
   /// The controller for the dropdown.
   final MultiSelectController<T>? controller;
-
+  ///
   final TextStyle baseStyle;
 
   /// The maximum number of selections allowed.

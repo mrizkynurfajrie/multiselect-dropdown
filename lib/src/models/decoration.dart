@@ -67,7 +67,7 @@ class DropdownItemDecoration {
     this.selectedIcon = const Icon(Icons.check),
     this.disabledIcon,
   });
-
+  /// conten
   final EdgeInsets? contentPadding;
 
   /// The background color of the dropdown item.
